@@ -9,7 +9,7 @@ dog 可以表示为 [0,1,0,0,0]
 bark 可以表示为 [0,0,1,0,0]
 at 可以表示为[0,0,0,1,0]
 mailman可以表示为[0,0,0,0,1]
-![image](https://user-images.githubusercontent.com/12657295/165315350-b79a0738-4c05-40eb-98d0-2d9e92043031.png)
+
 
  
  
@@ -32,6 +32,7 @@ w2v其实就是一种高效实现word embedding的工具。
 2.1 Skip-Gram& CBOW
  在介绍w2v模型之前，先介绍两个模型。一个是Skip-Gram和CBOW（Continuous Bag-of-Words）。
 首先看CBOW，它的做法是，将一个词所在的上下文中的词作为输入，而那个词本身作为输出。
+![image](https://user-images.githubusercontent.com/12657295/165315350-b79a0738-4c05-40eb-98d0-2d9e92043031.png)
 
 再来看Skip-Gram，它的做法和CBOW相反，将一个词所在的上下文中的词作为输出，而词本身作为输入。（下面有例子说明）
 ![image](https://user-images.githubusercontent.com/12657295/165315429-8bd322c1-71f8-4fc8-856d-ce907c888236.png)
