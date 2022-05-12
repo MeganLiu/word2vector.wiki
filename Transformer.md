@@ -120,6 +120,43 @@ Encoder 的 inputs就是"Tom chase Jerry" 分词后的词向量。可以**是任
 
 ![image](https://user-images.githubusercontent.com/12657295/168125471-7cf4e0d7-2e04-4fc6-8411-dcd45e143e30.png)
 
+
+问题又来了，这个positional encoding怎么获取呢？
+1.可以通过数据训练学习得到positional encoding，类似于训练学习词向量，goole在之后的bert中的positional encoding便是由训练得到地。
+2.《Attention Is All You Need》论文中Transformer使用的是正余弦位置编码。位置编码通过使用不同频率的正弦、余弦函数生成，然后和对应的位置的词向量相加，位置向量维度必须和词向量的维度一致。过程如上图，PE（positional encoding）计算公式如下：
+
+![image](https://user-images.githubusercontent.com/12657295/168131582-a5892c6e-de37-4474-b747-3c618e204ea4.png)
+解释一下上面的公式：
+pos表示单词在句子中的绝对位置，pos=0，1，2…，例如：Jerry在"Tom chase Jerry"中的pos=2；dmodel表示词向量的维度，在这里dmodel=512；2i和2i+1表示奇偶性，i表示词向量中的第几维，例如这里dmodel=512，故i=0，1，2…255。
+
+为什么是将positional encoding与词向量相加，而不是拼接呢？
+拼接相加都可以，只是本身词向量的维度512维就已经蛮大了，再拼接一个512维的位置向量，变成1024维，这样训练起来会相对慢一些，影响效率。两者的效果是差不多地，既然效果差不多当然是选择学习习难度较小的相加了.
+
+
+
+![image](https://user-images.githubusercontent.com/12657295/168131938-142d5a57-7908-4283-b03b-8a84f792879b.png)
+
+————————————————
+版权声明：本文为CSDN博主「Stink1995」的原创文章，遵循CC 4.0 BY-SA版权协议，转载请附上原文出处链接及本声明。
+原文链接：https://blog.csdn.net/Tink1995/article/details/105080033
+————————————————
+版权声明：本文为CSDN博主「Stink1995」的原创文章，遵循CC 4.0 BY-SA版权协议，转载请附上原文出处链接及本声明。
+原文链接：https://blog.csdn.net/Tink1995/article/details/105080033
+
+————————————————
+版权声明：本文为CSDN博主「Stink1995」的原创文章，遵循CC 4.0 BY-SA版权协议，转载请附上原文出处链接及本声明。
+原文链接：https://blog.csdn.net/Tink1995/article/details/105080033
+
+
+
+
+
+
+
+
+
+
+
 Layer normalization是什么？
 GRADIENTS, BATCH NORMALIZATION AND LAYER NORMALIZATION一文对normalization有很好的解释：
 
@@ -129,20 +166,67 @@ Normalization有很多种，但是它们都有一个共同的目的，那就是�
 
 BN的主要思想就是：在每一层的每一批数据上进行归一化。
 
-我们可能会对输入数据进行归一化，但是经过该网络层的作用后，我们的的数据已经不再是归一化的了。随着这种情况的发展，数据的偏差越来越大，我的反向传播需要考虑到这些大的偏差，这就迫使我们只能使用较小的学习率
+我们可能会对输入数据进行归一化，但是经过该网络层的作用后，我们的的数据已经不再是归一化的了。随着这种情况的发展，数据的偏差越来越大，我的反向传播需要考虑到这些大的偏差，这就迫使我们只能使用较小的学习率.
+
+
+
+
+
+
+
+
+
+ositional encoding是什么？
+好了，终于要解释位置编码了，那就是文字开始的结构图提到的Positional encoding。
+
+就目前而言，我们的Transformer架构似乎少了点什么东西。没错，就是它对序列的顺序没有约束！我们知道序列的顺序是一个很重要的信息，如果缺失了这个信息，可能我们的结果就是：所有词语都对了，但是无法组成有意义的语句！
+
+为了解决这个问题。论文提出了Positional encoding。这是啥？一句话概括就是：对序列中的词语出现的位置进行编码！如果对位置进行编码，那么我们的模型就可以捕捉顺序信息！
+
+那么具体怎么做呢？论文的实现很有意思，使用正余弦函数。公式如下：
+
+P E ( p o s , 2 i ) = s i n ( p o s / 1000 0 2 i / d m o d e l ) PE(pos,2i) = sin(pos/10000^{2i/d_{model}})
+PE(pos,2i)=sin(pos/10000 
+2i/d 
+model
+​
+ 
+ )
+
+P E ( p o s , 2 i + 1 ) = c o s ( p o s / 1000 0 2 i / d m o d e l ) PE(pos,2i+1) = cos(pos/10000^{2i/d_{model}})
+PE(pos,2i+1)=cos(pos/10000 
+2i/d 
+model
+​
+ 
+ )
+
+其中，pos是指词语在序列中的位置。可以看出，在偶数位置，使用正弦编码，在奇数位置，使用余弦编码
+面的位置编码是绝对位置编码。但是词语的相对位置也非常重要。这就是论文为什么要使用三角函数的原因！
+
+正弦函数能够表达相对位置信息。，主要数学依据是以下两个公式：
+
+s i n ( α + β ) = s i n α c o s β + c o s α s i n β sin(\alpha+\beta) = sin\alpha cos\beta + cos\alpha sin\beta
+sin(α+β)=sinαcosβ+cosαsinβ
+
+c o s ( α + β ) = c o s α c o s β − s i n α s i n β cos(\alpha+\beta) = cos\alpha cos\beta - sin\alpha sin\beta
+cos(α+β)=cosαcosβ−sinαsinβ
+
+上面的公式说明，对于词汇之间的位置偏移k，
+P E ( p o s + k ) PE(pos+k)
+PE(pos+k)
+可以表示成
+P E ( p o s ) PE(pos)
+PE(pos)
+和
+P E ( k ) PE(k)
+PE(k)
 ————————————————
 版权声明：本文为CSDN博主「粥老师」的原创文章，遵循CC 4.0 BY-SA版权协议，转载请附上原文出处链接及本声明。
 原文链接：https://blog.csdn.net/stupid_3/article/details/83184691
-
-
 ————————————————
-版权声明：本文为CSDN博主「Stink1995」的原创文章，遵循CC 4.0 BY-SA版权协议，转载请附上原文出处链接及本声明。
-原文链接：https://blog.csdn.net/Tink1995/article/details/105080033
-
-————————————————
-版权声明：本文为CSDN博主「Stink1995」的原创文章，遵循CC 4.0 BY-SA版权协议，转载请附上原文出处链接及本声明。
-原文链接：https://blog.csdn.net/Tink1995/article/details/105080033
-
+版权声明：本文为CSDN博主「粥老师」的原创文章，遵循CC 4.0 BY-SA版权协议，转载请附上原文出处链接及本声明。
+原文链接：https://blog.csdn.net/stupid_3/article/details/83184691
 
 
 版权声明：本文为CSDN博主「龙心尘」的原创文章，遵循CC 4.0 BY-SA版权协议，转载请附上原文出处链接及本声明。
