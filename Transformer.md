@@ -103,6 +103,7 @@ X1与WQ权重矩阵相乘得到q1, 就是与这个单词相关的查询向量。
 
 ******************
 
+
 ![image](https://user-images.githubusercontent.com/12657295/168124914-faf9c7df-4ada-45b1-b97f-5c25415de695.png)
 Transformer是一**个基于Encoder-Decoder框架的模型**。
 .2 Transformer的inputs 输入
@@ -132,16 +133,28 @@ pos表示单词在句子中的绝对位置，pos=0，1，2…，例如：Jerry�
 为什么是将positional encoding与词向量相加，而不是拼接呢？
 拼接相加都可以，只是本身词向量的维度512维就已经蛮大了，再拼接一个512维的位置向量，变成1024维，这样训练起来会相对慢一些，影响效率。两者的效果是差不多地，既然效果差不多当然是选择学习习难度较小的相加了.
 
-
-
 ![image](https://user-images.githubusercontent.com/12657295/168131938-142d5a57-7908-4283-b03b-8a84f792879b.png)
+![image](https://user-images.githubusercontent.com/12657295/168133185-00d5e775-73c7-4ce0-8f6e-09a24784a91a.png)
 
+
+Transformer 的 Decoder的输入与Encoder的输出处理方法步骤是一样地，一个接受source数据，一个接受target数据，对应到上面例子里面就是：Encoder接受英文"Tom chase Jerry"，Decoder接受中文"汤姆追逐杰瑞"。只是在有target数据时也就是在进行有监督训练时才会接受Outputs Embedding，进行预测时则不会接收。
+
+至此，Transformer的第一块输入部分已经讲解完了，接下来就要进入重点部分Encoder和Decoder了
 ————————————————
 版权声明：本文为CSDN博主「Stink1995」的原创文章，遵循CC 4.0 BY-SA版权协议，转载请附上原文出处链接及本声明。
 原文链接：https://blog.csdn.net/Tink1995/article/details/105080033
-————————————————
-版权声明：本文为CSDN博主「Stink1995」的原创文章，遵循CC 4.0 BY-SA版权协议，转载请附上原文出处链接及本声明。
-原文链接：https://blog.csdn.net/Tink1995/article/details/105080033
+
+
+
+
+
+
+
+
+
+
+
+
 
 ————————————————
 版权声明：本文为CSDN博主「Stink1995」的原创文章，遵循CC 4.0 BY-SA版权协议，转载请附上原文出处链接及本声明。
