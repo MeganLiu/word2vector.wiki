@@ -140,9 +140,11 @@ pos表示单词在句子中的绝对位置，pos=0，1，2…，例如：Jerry�
 Transformer 的 Decoder的输入与Encoder的输出处理方法步骤是一样地，一个接受source数据，一个接受target数据，对应到上面例子里面就是：Encoder接受英文"Tom chase Jerry"，Decoder接受中文"汤姆追逐杰瑞"。只是在有target数据时也就是在进行有监督训练时才会接受Outputs Embedding，进行预测时则不会接收。
 
 至此，Transformer的第一块输入部分已经讲解完了，接下来就要进入重点部分Encoder和Decoder了
-————————————————
-版权声明：本文为CSDN博主「Stink1995」的原创文章，遵循CC 4.0 BY-SA版权协议，转载请附上原文出处链接及本声明。
-原文链接：https://blog.csdn.net/Tink1995/article/details/105080033
+![image](https://user-images.githubusercontent.com/12657295/168133782-796a45fa-4f73-49f7-bcf2-4d9b9cb75fc5.png)
+看上图第2部分 Encoder block。Encoder block是由6个encoder堆叠而成，Nx=6。上图2中的灰框部分就是一个encoder的内部结构，从图中我们可以看出一个encoder由Multi-Head Attention 和 全连接神经网络Feed Forward Network构成。
+Multi-Head Attention：
+![image](https://user-images.githubusercontent.com/12657295/168134020-bf815b97-2c6f-4416-9632-7e76d3f73664.png)
+
 
 
 
